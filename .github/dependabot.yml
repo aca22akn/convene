@@ -5,8 +5,19 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    groups:
+      # One PR for routine bumps; majors still arrive one by one for review.
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Keep Node types on the runtime major (Node 24 on Vercel).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    groups:
+      actions:
+        patterns: ["*"]
